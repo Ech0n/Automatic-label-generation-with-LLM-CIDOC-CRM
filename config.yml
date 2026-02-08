@@ -1,0 +1,9 @@
+# Define which LLM model should be used (kimiv2 | llama70b | llama8b | gptoss120b)
+generation_model: kimiv2
+judge_model: kimiv2
+cidoc_namespace: http://onto.uj.edu.pl#
+empty_label_nodes_classes: #In this list u should provide classes of cidoc nodes without label that will be generated, those classes have to belong to the namespace defined above
+  - NE1_Educational_Activity
+  - NE2_Occupational_Activity
+generation_prompt_token_limit: 4500
+max_regeneration_limit: 3

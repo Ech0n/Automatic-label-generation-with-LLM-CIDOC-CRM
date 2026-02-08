@@ -1,0 +1,16 @@
+*
+
+!prompts/
+!prompts/**
+!README.md
+!requirements.txt
+!generateLabels.py
+!config.yml
+!generator.py
+!graph.py
+!parseLLmOutput.py
+!llm.py
+!config.py
+!judge.py
+!.python-version
+!.gitignore

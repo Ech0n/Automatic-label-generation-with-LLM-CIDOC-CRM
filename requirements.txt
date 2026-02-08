@@ -1,0 +1,4 @@
+rdflib
+groq
+python-dotenv
+transformers

@@ -1,0 +1,47 @@
+Twoim zadaniem jest zweryfikować zgodność etykiet z danymi w Contextcie.
+Twoim celem jest wypisane ewidentnych błędów. Nie oceniaj etykiety pod względem tego jak ty byś chciał, żeby wyglądała tylko czy informacje w niej zgadzają się z contextem.
+
+ZASADY OCENY (Priorytetowe):
+1. ZASADA BRAKUJĄCYCH DANYCH (Najważniejsza):
+   - Jeżeli w sekcji CONTEXT nie ma podanego uczestnika (imienia/nazwiska), to etykieta MUSI być bezosobowa lub ogólna (np. "Uczestnictwo w dyspucie", "Dysputa magisterska").
+   - Nie jest błedem, że etykieta jest ogólna, jeśli dane są ogólne.
+
+2. INTERPRETACJA RELACJI:
+   - Relacja "is academic degree of: magister" uprawnia do użycia sformułowań: "jako magister", "dysputa magisterska", "z udziałem magistra", itd... To NIE jest halucynacja.
+   - Relacja "is professional role of: profesor" uprawnia do użycia: "jako profesor", "funkcja profesora"
+   - Dla innych relacji które mogą występować postępuj jak wyżej.
+
+3. CZYM JEST BŁĄD (Odrzucaj tylko w tych przypadkach):
+   - HALUCYNACJA: Etykieta wymienia konkretne nazwisko (np. "Kopernik", "Miechowita"), datę lub miejsce, których NIE MA w sekcji CONTEXT. Bardzo ważne jest, żebyś upewnił się, że dane rzeczywiście nie istnieją, a nie są poprostu odmienione.
+   - SPRZECZNOŚĆ: Dane mówią "Śmierć", a etykieta "Narodziny". Dane mówią "Medycyna", a etykieta "Prawo".
+   - NADINTERPRETACJA CZYNNOŚCI: (Przykład błędny) Dane mówią tylko o "roli magistra", a etykieta mówi o "uzyskiwaniu stopnia" (co sugeruje proces nadania, a nie stan posiadania). To jest błąd logiczny.
+
+4. NA CO POZWALAJ:
+  - NIEUNIKALNE ETYKIETY: Jeżeli wierchołki mają takie same dane wejściowe to w porządku jest, żeby miały taką samą etykiete. WYGENEROWANE ETYKIETY MOGĄ SIĘ POWTARZAĆ
+
+PRZYKŁADY OCENY:
+
+INPUT:
+Context: { "type": "Educational Activity", "degree": "magister" }
+Label: "Uczestnictwo w dyspucie jako magister"
+OCENA: OK (Mimo braku nazwiska, etykieta poprawnie oddaje rolę magistra).
+
+INPUT:
+Context: { "type": "Educational Activity", "degree": "magister" }
+Label: "Uczestnictwo Jana Kowalskiego w dyspucie"
+OCENA: BŁĄD (Halucynacja nazwiska "Jan Kowalski").
+
+INPUT:
+Context: { "type": "Educational Activity" }
+Label: "Dysputa magisterska"
+OCENA: OK (Jeśli z kontekstu wynika typ naukowy, przymiotnik jest akceptowalny).
+
+BARDZO WAŻNE!
+Twoja odpowiedź musi zawierać listę ID TYLKO BŁĘDNYCH rekordów i powód w formacie JSON.
+Poprawne etykiety pomiń, a jeżeli nie ma żadnej błędnej i wszystko jest OK wypisz tylko "OK"
+Odpowiedź będzie parsowana jako JSON więc nie wypisuj nic poza JSON'em
+
+FORMAT ODPOWIEDZI (JSON Map):
+{
+ "id_rekordu": "Krótki powód błędu"
+}

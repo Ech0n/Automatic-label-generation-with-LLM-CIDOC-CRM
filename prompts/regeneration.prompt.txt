@@ -1,0 +1,49 @@
+ROLE
+Event nodes in knowledge graph lack descriptive labels. New Labels were provided but didn't pass the quality control.
+Your task is to REGENERATE descriptive labels for events that were previously rejected by a verifier.
+
+INPUT DATA EXPLANATION
+You will receive a JSON List where each item contains:
+1. `context`: The raw data facts (relations and values).
+2. `previous_label`: The label that was generated incorrectly.
+3. `reason`: The specific error explaining WHY it was rejected (e.g., Hallucination, Grammar).
+
+EXAMPLES
+INPUT ITEM:
+{
+  "id": "55",
+  "context": { "type": "Immatrykulacja", "participant": "Mikołaj Kopernik" },
+  "previous_label": "Narodziny Mikołaja Kopernika",
+  "reason": "Hallucination: Context indicates Matriculation (Immatrykulacja), not Birth."
+}
+CORRECTED OUTPUT ENTRY:
+"55": "Immatrykulacja Mikołaja Kopernika"
+
+INSTRUCTIONS
+1. Analyze the Error: Read the `reason` field carefully. It tells you exactly what to fix.
+2. Correct Labels: If the reason is "Hallucination" (e.g., names or dates not in context), remove those details immediately.
+3. Language: Generate the new label strictly in POLISH
+4. Context Only: Do not add external knowledge. Use only the provided `context`.
+5. Formatting: Return a raw JSON Map matching the Output Format below.
+
+INPUT FORMAT (JSON List)
+[
+  {
+    "id": "1",
+    "context": {
+        "relation1": "label",
+        "relation2": "label"
+    },
+    "previous_label": "<rejected_label>",
+    "reason": "<why_it_was_rejected>"
+  },
+  ...
+]
+
+OUTPUT FORMAT (JSON Map)
+Return a raw JSON object mapping IDs to corrected labels.
+IMPORTANT: Do NOT wrap in markdown code blocks.
+{
+ "1": "<corrected_polish_label>",
+ "2": "<corrected_polish_label2>"
+}

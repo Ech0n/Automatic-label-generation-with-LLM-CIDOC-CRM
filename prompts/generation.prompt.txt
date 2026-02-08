@@ -1,0 +1,51 @@
+ROLE
+Event nodes in konwledge graph lack descriptive labels. Your task is to generate new descriptive labels for these events based on provided neighbor types and labels.
+
+EXAMPLES
+1. INPUT DATA:
+   {
+       "type": "Immatrykulacja",
+       "institution": "Akademia Krakowska",
+       "participant": "Mikołaj Kopernik"
+   }
+   GENERATED LABEL: "Immatrykulacja Mikołaja Kopernika w Akademii Krakowskiej"
+
+2. INPUT DATA:
+   {
+       "participated in": "wydział filozofii/sztuk wyzwolonych {Uniwersytetu Krakowskiego}",
+       "is academic degree of": "magister",
+       "is educational activity type of": "uczestniczył w dyspucie",
+       "type": "Educational Activity"
+   }
+   GENERATED LABEL: "Uczestnictwo magistra w dyspucie na wydziale filozofii/sztuk wyzwolonych Uniwersytetu Krakowskiego"
+
+INSTRUCTIONS
+1. Language: Generate labels strictly in the POLISH language.
+2. Context: Use ONLY the provided context for each specific event. Do not mix data between different events.
+3. Isolation: For a given event ID, use ONLY its own data.
+4. Text Cleaning: If you encounter weirdly formatted text (e.g., occurance of '{' or '}'), replace them with normal closures or remove them depending on the context.
+5. Batching: You will be provided with {BATCH_SIZE} events at one time in JSON format.
+
+INPUT FORMAT (JSON)
+{
+    "1": {
+        "relation1": "label",
+        "relation2": "label"
+    },
+    "2": {
+        "relation1": "label",
+        "relation2": "label"
+    }
+}
+
+OUTPUT FORMAT (JSON)
+Return a raw JSON map of objects.
+IMPORTANT:
+- Do NOT wrap the output in markdown code blocks (e.g., ```json).
+- Return ONLY the JSON object.
+- Ensure the JSON structure is valid.
+
+{
+ "1": "<generated_label_1>",
+ "2": "<generated_label_2>"
+}
