@@ -18,4 +18,5 @@ Steps:
     - windows `.venv/Scripts/activate`
     - linux `.venv/bin/activate`
 4. Install required packages `python install -r requirements.txt`
-5. Run label generation `python generateLabels.py` 
+5. Adjust config.yml
+6. Run label generation `python generateLabels.py` 
